@@ -47,4 +47,8 @@ const questions=[{q:"What is 2 + 3 * 4?",a:["20","14","24","9"],c:1,w:"Multiplic
 function showQ(){$("qCount").textContent="QUESTION "+(qi+1)+" / "+questions.length;$("question").textContent=questions[qi].q;$("answers").innerHTML=questions[qi].a.map((a,i)=>'<button class="answer" data-i="'+i+'">'+a+'</button>').join("");$("feedback").textContent="Choose an answer.";answered=false;$("quizNext").disabled=true;document.querySelectorAll(".answer").forEach(b=>b.onclick=()=>answer(+b.dataset.i))}
 function answer(n){if(answered)return;answered=true;let q=questions[qi],ok=n===q.c;if(ok)score++;document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("good");else if(i===n)b.classList.add("bad")});$("feedback").textContent=(ok?"Correct! ":"Not quite. ")+q.w;$("score").textContent="Score: "+score;$("quizNext").disabled=false}
 $("quizNext").onclick=()=>{if(qi<2){qi++;showQ()}else{alert("Quiz finished! Your score: "+score+" / 3");qi=0;score=0;$("score").textContent="Score: 0";showQ()}};showQ();
+// sarwar ali 
+  // 26mnc30
+  //
+
 </script></body></html>
